@@ -77,15 +77,19 @@ runs:
     - name: Run Semantic Release
       shell: bash
       working-directory: ${{ inputs.working-directory }}
+      env:
+        SEMANTIC_RELEASE_VERSION: ${{ inputs.semantic-release-version }}
+        COMMIT_ANALYZER_VERSION: ${{ inputs.commit-analyzer-version }}
+        RELEASE_NOTES_GENERATOR_VERSION: ${{ inputs.release-notes-generator-version }}
+        GITHUB_PLUGIN_VERSION: ${{ inputs.github-plugin-version }}
+        EXTRA_ARGS: ${{ inputs.extra-args }}
       run: >-
         npx --yes
-        -p semantic-release@${{ inputs.semantic-release-version }}
-        -p @semantic-release/commit-analyzer@${{ inputs.commit-analyzer-version }}
-        -p @semantic-release/release-notes-generator@${{ inputs.release-notes-generator-version }}
-        -p @semantic-release/github@${{ inputs.github-plugin-version }}
-        semantic-release ${{ inputs.extra-args }}
-      env:
-        GITHUB_TOKEN: ${{ inputs.github-token }}
+        -p semantic-release@$SEMANTIC_RELEASE_VERSION
+        -p @semantic-release/commit-analyzer@$COMMIT_ANALYZER_VERSION
+        -p @semantic-release/release-notes-generator@$RELEASE_NOTES_GENERATOR_VERSION
+        -p @semantic-release/github@$GITHUB_PLUGIN_VERSION
+        semantic-release $EXTRA_ARGS
 
     - name: Remove generated default release configuration
       if: always() && steps.default-config.outputs.generated == 'true'
