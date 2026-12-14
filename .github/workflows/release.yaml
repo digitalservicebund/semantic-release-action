@@ -21,6 +21,6 @@ jobs:
           persist-credentials: false # checkout is needed to run the action of this repo, but it shouldn't conflict with the checkout in the semantic-release action itself.
 
       - name: Semantic Release
-        uses: $/
+        uses: ./
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
